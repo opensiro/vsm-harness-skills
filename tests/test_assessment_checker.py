@@ -187,6 +187,12 @@ class CompletionTest(unittest.TestCase):
                       "frontmatter")
         self.rejected(self.text.replace("status: included", "status: proposed"), "canonical status")
 
+    def test_0310_supported_and_exact_version_checked(self):
+        self.path.write_text(self.text.replace("0.3.8", "0.3.10"), encoding="utf-8")
+        self.assertEqual(checker.inspect_file(self.path, expected="0.3.10"), ([], [], None))
+        self.assertIn("expected Methodology 0.3.9", "\n".join(checker.inspect_file(self.path, expected="0.3.9")[0]))
+        self.assertEqual(checker.inspect_file(self.path)[2], None)
+
     def test_cli_counts_distinguish_skips_and_exact_version_mismatch(self):
         old = self.path.with_name("old.md")
         old.write_text(self.text.replace("0.3.8", "0.3.1"), encoding="utf-8")
