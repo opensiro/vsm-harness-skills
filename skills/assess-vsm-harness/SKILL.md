@@ -30,7 +30,7 @@ Read [assessment-format.md](references/assessment-format.md) for the required ar
 13. For every `A(P)` or `C(P)`, record the autonomous/constructor base mode and the parent-governed mode separately in the standard mode matrix so a second reviewer can reconstruct each decisive owner and closure path independently.
 14. Assign the local state only after function, decisive right, ownership, support, closure, and any required negative/composite evidence are separated. For S3/S4/S5, encode a separately evidenced first-party parent mode with `(P)` on `A` or `C`, or standalone `P` when no first-party `A`/`C` autonomous mode is established.
 15. Record recursion, variety, escalation, and unresolved evidence gaps separately from the six-state vector.
-16. Write `assessments/<harness_id>.md` for index work. Do not generate a cohort-relative signature in this skill.
+16. For new Index work, use the path from [Index preflight and its sharding rules](https://github.com/opensiro/vsm-harness-index/blob/main/INDEXING.md#assessment-directory-sharding-index-55), currently `assessments/<first-two-slug-characters>/<harness_id>.md`. Leave historical paths to the Index. Do not generate a cohort-relative signature in this skill.
 
 ## Methodology 0.3.9 S1 ownership calibration patch
 
@@ -99,8 +99,10 @@ The matrix is a reproducibility surface only. It does not alter the meaning of c
 Assessments newly produced or successfully revalidated under Methodology `0.3.3` or a later compatible patch must pass:
 
 ```bash
-python scripts/check_assessment_contract.py assessments/<harness_id>.md
+python scripts/check_assessment_contract.py path/to/assessment.md
 ```
+
+For version-pinned work, add `--expect-methodology VERSION` with the required current Methodology. A missing or mismatched version then fails the check. Without this option, the summary counts files outside the supported versions as skipped. Review warnings about standalone headings or positive states on excluded records in context.
 
 The checker validates artifact completeness only: required fields, function-specific witness labels, negative-state absence scope, composite-mode reconstruction, and boundary-reachability fields where applicable. It deliberately does **not** decide whether cited evidence is true or whether a VSM mapping is semantically correct. Existing assessments that retain an earlier current Methodology version are not required to be reformatted solely because a later compatible patch was released.
 
