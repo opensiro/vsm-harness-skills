@@ -5,7 +5,7 @@ description: Produce a standalone evidence-backed VSM assessment of one autonomo
 
 # Assess a Harness as a Viable System
 
-**Methodology version:** 0.3.9
+**Methodology version:** 0.3.10
 
 Use the bundled [VSM Harness Profile](references/profile/PROFILE.md) as the sole definition of S1-S5, S3*, recursion, autonomy, variety, homeostasis, and algedonic signalling. The bundled Profile for this methodology is **v0.2.4**. The output is a standalone repository assessment, not a cross-catalog comparison.
 
@@ -31,6 +31,10 @@ Read [assessment-format.md](references/assessment-format.md) for the required ar
 14. Assign the local state only after function, decisive right, ownership, support, closure, and any required negative/composite evidence are separated. For S3/S4/S5, encode a separately evidenced first-party parent mode with `(P)` on `A` or `C`, or standalone `P` when no first-party `A`/`C` autonomous mode is established.
 15. Record recursion, variety, escalation, and unresolved evidence gaps separately from the six-state vector.
 16. For new Index work, use the path from [Index preflight and its sharding rules](https://github.com/opensiro/vsm-harness-index/blob/main/INDEXING.md#assessment-directory-sharding-index-55), currently `assessments/<first-two-slug-characters>/<harness_id>.md`. Leave historical paths to the Index. Do not generate a cohort-relative signature in this skill.
+
+## Methodology 0.3.10 structural-validator correction
+
+This compatible PATCH enforces existing structural requirements more reliably: scoped nonempty fields and absence evidence, complete composite matrices, consistent state notation, and immutable generation-origin pairs. Use the optional exact-version check for pinned work and distinguish skipped files from passed files; advisory diagnostics are not semantic errors or an instruction to rewrite historical records. Profile, ownership semantics, synthesis, ranking and frozen Index provenance remain unchanged.
 
 ## Methodology 0.3.9 S1 ownership calibration patch
 
@@ -112,7 +116,7 @@ Every assessment newly created by Methodology v0.2.1 or later must preserve whic
 
 ```yaml
 generated_profile_version: 0.2.4
-generated_assessment_procedure_version: 0.3.9
+generated_assessment_procedure_version: 0.3.10
 ```
 
 These two fields are **immutable origin metadata**. Do not change them during reassessment, same-ref correction, methodology migration, or later Methodology upgrades.
