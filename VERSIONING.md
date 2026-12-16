@@ -128,6 +128,9 @@ Methodology `0.3.8` is a non-normative positive-evidence calibration patch over 
 
 Methodology `0.3.9` is a compatible **S1 ownership calibration patch** over `0.3.8`. It prevents inferring `S1=C` merely from developer instantiation/configuration of a supported first-party autonomous agent, without automatically classifying agent-in-workflow nodes as `A`. A `C` claim still needs an evidenced S1-specific constructor with a named missing autonomous ownership, authority or closure element; an `A` claim still requires a supported reachable agent-owned operational loop. The added non-gold contrast scenarios and existing-field guidance introduce no Profile `0.2.4` change, state redefinition, new evidence threshold, required field, semantic oracle, synthesis/ranking change, or automatic historical Index migration. Disputed grades remain subject to independent same-ref source review and existing Index gates.
 
+
+Methodology `0.3.10` is a compatible **structural-validator correction** over `0.3.9` ([Skills #65](https://github.com/opensiro/vsm-harness-skills/pull/65)). The checker now scopes fields and absence evidence, validates complete composite rows, reports inconsistent or duplicate states and partial origin pairs, distinguishes skipped files from passed files, and offers opt-in exact-version checking. Suspicious link refs and selected historical inconsistencies remain advisory. These changes enforce the existing artifact contract; they do not change Profile `0.2.4`, ownership thresholds, required fields, synthesis/ranking, or the meaning of any state. Existing records retain their historical provenance and frozen contracts; the Index decides when to activate a new Methodology. Experimental interpretation work in #63/#66 and the S5 discussion in #64 are outside this release.
+
 ## Release tracking
 
 Every explicitly versioned Methodology release from `0.2.0` onward must have both an immutable lightweight Git tag `v<version>` and a GitHub Release pointing to the same target commit. A deliberately skipped version such as `0.3.2` has no changelog release heading and therefore creates no release obligation. The release body is generated from the corresponding `CHANGELOG.md` section plus the exact release target; it is not a separately maintained semantic source.
@@ -144,7 +147,7 @@ At this release boundary:
 
 ```text
 Profile:     0.2.4
-Methodology: 0.3.9
+Methodology: 0.3.10
 Index:       exact Git revision
 ```
 
