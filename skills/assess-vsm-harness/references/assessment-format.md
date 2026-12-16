@@ -121,8 +121,12 @@ Use the actual base state in the first row (`A` for `A(P)`, `C` for `C(P)`). The
 A `0.3.3` or later compatible artifact can be structurally checked with:
 
 ```bash
-python scripts/check_assessment_contract.py assessments/<harness_id>.md
+python scripts/check_assessment_contract.py path/to/assessment.md
 ```
+
+Use `--expect-methodology VERSION` when the required current Methodology is fixed. Otherwise historical files with an unsupported or unspecified current version are reported separately as skipped. The checker verifies nonempty fields, scoped absence evidence and the contents of both matrix rows. An exclusion needs text beyond its headings. Warnings about missing standalone narrative sections and historical positive states on excluded records invite manual review. They do not change the recorded assessment.
+
+The checker rejects repeated State fields and partial generation pairs. Both generation fields may be absent on legacy documents. Repeated descriptive labels and unusually long hexadecimal GitHub references produce warnings for manual inspection. This offline check does not resolve links, require all citations to use one commit or infer historical versions.
 
 The checker is a completion oracle, not a semantic oracle. It cannot establish VSM function, ownership, independence, or evidentiary truth.
 
