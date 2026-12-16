@@ -1,5 +1,15 @@
 # assess-vsm-harness changelog
 
+## 0.3.10 — 2026-12-16
+
+- correct the structural completion checker to reject empty or out-of-section evidence fields, incomplete composite-mode rows, invalid or contradictory state records, and partial generation-origin pairs;
+- scope absence witnesses to their own heading and ignore commented-out or fenced examples; preserve supported indented evidence lists and legacy records without either origin field;
+- distinguish passed, failed, skipped and advisory-warning files, with optional `--expect-methodology VERSION` for exact current-version validation;
+- report suspicious long hexadecimal GitHub references and selected historical structural inconsistencies as offline advisories, not semantic verdicts or proof of broken links;
+- synchronize the Index assessment-path guidance with sharded Index preflight and recognize `0.3.10` in the compatible checker.
+
+This compatible structural-validator PATCH incorporates [Skills #65](https://github.com/opensiro/vsm-harness-skills/pull/65). It preserves Profile `0.2.4`, existing ownership symbols, evidence thresholds, artifact fields, synthesis/ranking and immutable provenance. No automatic reassessment, Index activation, historical regrade or interpretation-calibration adoption is implied. The checker remains a structural rather than semantic oracle. Optional interpretation work (#63/#66) and the separate S5 clarification (#64) remain outside this release.
+
 ## 0.3.9 — 2026-11-22
 
 - clarify the existing S1 `A` versus `C` ownership test: developer configuration of a first-party autonomous agent is not itself developer construction of the autonomy loop;
